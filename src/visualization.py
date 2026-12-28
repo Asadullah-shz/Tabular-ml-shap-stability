@@ -14,11 +14,12 @@ def plot_cv_comparison(cv_results, output_dir):
     plt.title('Model Comparison via Repeated Stratified Cross-Validation')
     plt.tight_layout()
     plt.savefig(os.path.join(output_dir, 'fig_cv_roc_auc_comparison.png'), dpi=300)
+    plt.savefig(os.path.join(output_dir, 'fig_cv_roc_auc_comparison.svg'))
     plt.close()
 
 
 def plot_holdout_curves(y_test, test_prob, model_name, output_dir):
-    """Saves ROC and Precision-Recall curves for the selected hold-out model."""
+    """Saves ROC and Precision-Recall curves for the selected hold-out model (PNG + SVG)."""
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
     RocCurveDisplay.from_predictions(y_test, test_prob, ax=axes[0], name=model_name)
     axes[0].set_title(f'ROC Curve ({model_name})')
@@ -28,4 +29,5 @@ def plot_holdout_curves(y_test, test_prob, model_name, output_dir):
 
     plt.tight_layout()
     plt.savefig(os.path.join(output_dir, 'fig_holdout_roc_pr_curves.png'), dpi=300)
+    plt.savefig(os.path.join(output_dir, 'fig_holdout_roc_pr_curves.svg'))
     plt.close()
